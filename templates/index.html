@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}Gourmandises 100limites | Bolos por encomenda{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+{% block content %}
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Gourmandises<br><span>100limites</span></h1>
+      <p>Bem vindo ao meu site!<br>Faço bolos/tartes por encomenda.<br>Basta comunicar-me o seu sonho e eu faço acontecer.<br>Atendo os pedidos por Whatsapp e Instagram.</p>
+      <p>Se quiser sugestões monte o seu bolo/tarte no site e terá uma mensagem automática para me comunicar no Whatsapp.</p>
+      <span class="location">QUINTA DO CONDE, SESIMBRA</span>
+    </div>
+  </div>
+</section>
+
+<section class="build-intro" id="monta">
+  <h2 class="section-title yellow-text">Monta o teu bolo/tarte!</h2>
+  <div class="feature-grid">
+    <article class="feature reveal">
+      <div class="feature-image frame-square">
+          <img src="{{ url_for('static', filename='images/forma.jpg') }}"
+              alt="Formas e massas de bolos">
+      </div>
+      <h3>FORMA E MASSA</h3>
+      <p>Escolhe a forma e massa do<br>teu bolo</p>
+    </article>
+    <article class="feature reveal">
+      <div class="feature-image frame-arch">
+          <img src="{{ url_for('static', filename='images/cremecobertura.jpeg') }}"
+              alt="Creme e cobertura para bolos">
+      </div>
+      <h3>CREME E COBERTURA</h3>
+      <p>Escolhe o que vai dar gosto<br>e sabor ao teu bolo</p>
+    </article>
+    <article class="feature reveal">
+      <div class="feature-image frame-circle">
+          <img src="{{ url_for('static', filename='images/decoracao.jpeg') }}"
+              alt="Decorações para bolos">
+      </div>
+      <h3>DECORAÇÕES E OUTROS</h3>
+      <p>Escolhe como queres a decoração<br>do teu bolo através de uma imagem<br>de inspiração ou uma descrição</p>
+    </article>
+  </div>
+  <a class="outline-button yellow-outline reveal" href="{{ url_for('montar_bolo') }}">Quero montar o meu bolo</a>
+</section>
+
+<section class="explore-teaser" id="explorar">
+  <div class="teaser-heading"><h2>Explorar opções:</h2></div>
+  <div class="teaser-content">
+    <img
+        src="{{ url_for('static', filename='images/explorar.jpg') }}"
+        alt="Pré-visualização da página Explorar"
+        class="explore-preview"
+    >
+    <div class="teaser-bottom">
+      <span>Ver opções de Formas, Massas, Creme, Cobertura, Decoração e Outros:</span>
+      <a class="outline-button dark-outline" href="{{ url_for('explorar') }}">Ver opções</a>
+    </div>
+  </div>
+</section>
+
+<section class="feedback-section" id="feedback">
+  <h2 class="section-title">Feedback</h2>
+  <div class="feedback-carousel">
+    <button class="carousel-arrow prev" aria-label="Imagem anterior">‹</button>
+    <div class="feedback-window">
+      <div class="feedback-track">
+  <div class="feedback-slide">
+    <div class="feedback-placeholder">
+      <img src="{{ url_for('static', filename='images/feedback/feedback-2.png') }}" alt="Feedback 2">
+    </div>
+  </div>
+
+  <div class="feedback-slide">
+    <div class="feedback-placeholder">
+      <img src="{{ url_for('static', filename='images/feedback/feedback-1.png') }}" alt="Feedback 1">
+    </div>
+  </div>
+
+  <div class="feedback-slide">
+    <div class="feedback-placeholder">
+      <img src="{{ url_for('static', filename='images/feedback/feedback-9.png') }}" alt="Feedback 9">
+    </div>
+  </div>
+
+  <div class="feedback-slide">
+    <div class="feedback-placeholder">
+      <img src="{{ url_for('static', filename='images/feedback/feedback-6.png') }}" alt="Feedback 6">
+    </div>
+  </div>
+
+  <div class="feedback-slide">
+    <div class="feedback-placeholder">
+      <img src="{{ url_for('static', filename='images/feedback/feedback-11.png') }}" alt="Feedback 11">
+    </div>
+  </div>
+
+  <div class="feedback-slide">
+    <div class="feedback-placeholder">
+      <img src="{{ url_for('static', filename='images/feedback/feedback-7.png') }}" alt="Feedback 7">
+    </div>
+  </div>
+    <div class="feedback-slide">
+      <div class="feedback-placeholder">
+        <img src="{{ url_for('static', filename='images/feedback/feedback-5.png') }}" alt="Feedback 5">
+      </div>
+    </div>
+
+    <div class="feedback-slide">
+      <div class="feedback-placeholder">
+        <img src="{{ url_for('static', filename='images/feedback/feedback-4.png') }}" alt="Feedback 4">
+      </div>
+    </div>
+
+    <div class="feedback-slide">
+      <div class="feedback-placeholder">
+        <img src="{{ url_for('static', filename='images/feedback/feedback-8.png') }}" alt="Feedback 8">
+      </div>
+    </div>
+
+    <div class="feedback-slide">
+      <div class="feedback-placeholder">
+        <img src="{{ url_for('static', filename='images/feedback/feedback-10.png') }}" alt="Feedback 10">
+      </div>
+    </div>
+
+    <div class="feedback-slide">
+      <div class="feedback-placeholder">
+        <img src="{{ url_for('static', filename='images/feedback/feedback-3.png') }}" alt="Feedback 3">
+      </div>
+    </div>
+  </div>
+    </div>
+    <button class="carousel-arrow next" aria-label="Imagem seguinte">›</button>
+  </div>
+  <div class="carousel-dots" aria-label="Escolher imagem"></div>
+</section>
+
+<section class="faq-contact" id="contactos">
+  <div class="market-photo">
+    <img src="{{ url_for('static', filename='images/perguntas.png') }}"
+         alt="Perguntas frequentes e contactos">
+</div>
+  <div class="faq-panel">
+    <h2>Perguntas frequentes:</h2>
+    <div class="accordion">
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">Faz entregas? <span>＋</span></button>
+        <div class="faq-answer"><p>Se a distância for mais de 15km, cobro taxa de 0,35€/km a mais.</p></div>
+      </article>
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">Faz bolos sem lactose ou sem glúten? <span>＋</span></button>
+        <div class="faq-answer"><p>Sim, alguns bolos podem ser feitos sem lactose ou sem glúten (ao fazer encomenda pelo site há uma opção própria).</p></div>
+      </article>
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">Quando é feito o pagamento? <span>＋</span></button>
+        <div class="faq-answer"><p>Na entrega do bolo.</p></div>
+      </article>
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">Posso meter uma foto no bolo? <span>＋</span></button>
+        <div class="faq-answer"><p>Sim, partilhe a foto comigo.</p></div>
+      </article>
+    </div>
+    <h2 class="contact-title">Entre em contacto:</h2>
+    <div class="social-links">
+      <a class="social-link" id="whatsapp-link" href="#" target="_blank" rel="noopener"><span class="social-icon">☏</span><span><b>WHATSAPP</b><small>914317172</small></span></a>
+      <a class="social-link" id="instagram-link" href="#" target="_blank" rel="noopener"><span class="social-icon">◎</span><span><b>INSTAGRAM</b><small>@gourmandises100limites</small></span></a>
+      <a class="social-link" id="facebook-link" href="#" target="_blank" rel="noopener"><span class="social-icon">f</span><span><b>FACEBOOK</b><small>Visita a página</small></span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

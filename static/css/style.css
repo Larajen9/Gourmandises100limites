@@ -1,0 +1,86 @@
+/* Estilos partilhados por todas as páginas */
+:root {
+  --dark: #292625;
+  --turquoise: #55c8b8;
+  --purple: #806b88;
+  --coral: #df4967;
+  --yellow: #fff33b;
+  --ink: #3e3738;
+  --cream: #fff9ef;
+  --display: "Poiret One", "Century Gothic", sans-serif;
+  --body: "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 400;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+
+.outline-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-width: 190px;
+  padding: 11px 22px;
+  border: 1px solid currentColor;
+  background: transparent;
+  text-align: center;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.outline-button:hover { transform: translateY(-2px); }
+
+.subpage-hero {
+  padding: 130px 7% 55px;
+  text-align: center;
+  color: var(--turquoise);
+  background: radial-gradient(ellipse at center,#4b4441,#292625 70%);
+}
+.subpage-hero h1 {
+  font: 400 clamp(44px,6vw,68px)/1 var(--display);
+  margin: 8px 0 12px;
+}
+.subpage-hero p:not(.eyebrow) {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.eyebrow { font-size: 10px; letter-spacing: .18em; }
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 5%;
+  background: #292625;
+  color: var(--turquoise);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 760px) {
+  .site-footer { gap: 10px; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

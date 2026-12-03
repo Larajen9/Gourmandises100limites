@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292625">
+  <meta name="description" content="Gourmandises 100 Limites — bolos e tartes personalizados em Quinta do Conde, Sesimbra.">
+  <title>{% block title %}Gourmandises 100 Limites{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poiret+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block page_css %}{% endblock %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <span>@Gourmandises100limites, Quinta do Conde, Sesimbra </span>
+    <span>Website desenvolvido por Lara Silva</span>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

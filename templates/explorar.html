@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Explorar opções | Gourmandises 100limites{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/explorar.css') }}">
+{% endblock %}
+{% block content %}
+<section class="subpage-hero explore-hero">
+  <p class="eyebrow">INSPIRA-TE</p>
+  <h1>Explorar opções</h1>
+  <p>Descobre algumas possibilidades para o teu bolo ou tarte.</p>
+</section>
+<section class="catalogue-page">
+  <div class="catalogue-layout">
+    <aside class="catalogue-sidebar">
+      <h2>Categorias</h2>
+      <div id="category-list" class="category-list"></div>
+      <a class="back-home" href="{{ url_for('home') }}">← Voltar à página inicial</a>
+    </aside>
+    <div class="catalogue-content">
+      <button id="back-category" class="back-link" hidden>← Voltar às categorias</button>
+      <div id="catalogue-view"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.CATALOGUE_PAGE = true;</script>
+{% endblock %}

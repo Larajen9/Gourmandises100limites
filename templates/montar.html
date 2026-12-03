@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Monta o teu bolo | Gourmandises 100limites{% endblock %}
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/encomenda.css') }}">
+{% endblock %}
+{% block content %}
+<section class="subpage-hero builder-hero">
+  <p class="eyebrow">GOURMANDISES 100LIMITES</p>
+  <h1>Monta o teu bolo/tarte!</h1>
+  <p>Escolhe as opções que preferes. Se ainda não souberes, não há problema - podemos conversar.</p>
+</section>
+
+<section class="explore-invitation">
+    <div class="explore-invitation-content">
+        <p class="eyebrow">PRECISAS DE INSPIRAÇÃO?</p>
+        <h2>Ainda não sabes bem o que escolher?</h2>
+        <p>
+            Explora as nossas opções de massas, cremes, coberturas
+            e decorações. Descobre as possibilidades e inspira-te
+            para criar o teu bolo perfeito!
+        </p>
+
+        <a href="{{ url_for('explorar') }}" class="explore-button">
+            Explorar as opções <span>↗</span>
+        </a>
+    </div>
+</section>
+
+<section class="builder-page">
+  
+<form id="cake-form">
+  <div class="diet-options">
+    <h2>Preferências alimentares</h2>
+    <p>Assinala se precisas de alguma destas opções:</p>
+
+    <label class="check-card">
+      <input type="checkbox" name="diet" value="Sem glúten">
+      <span><b>Sem glúten</b><small>Quero uma opção sem glúten</small></span>
+    </label>
+
+    <label class="check-card">
+      <input type="checkbox" name="diet" value="Sem lactose">
+      <span><b>Sem lactose</b><small>Quero uma opção sem lactose</small></span>
+    </label>
+
+    <p class="diet-note">Não selecionar se não for o caso.</p>
+  </div>
+
+  <div id="builder-sections" class="builder-sections"></div>
+
+  <div class="order-summary">
+    <h2>Quase a terminar!</h2>
+    <p>Quando estiveres contente com as escolhas, envia o teu pedido por WhatsApp. A mensagem será preenchida automaticamente.</p>
+
+    <label class="field-label" for="customer-name">O teu nome</label>
+    <input id="customer-name" type="text" placeholder="Como te chamas?" required>
+
+    <label class="field-label" for="delivery-date">Para que dia pretendes o teu bolo?</label>
+    <input id="delivery-date" name="delivery-date" type="date" required>
+
+    <p class="date-note">
+      Por favor, faz a tua encomenda com um mínimo de 3 dias de antecedência.
+    </p>
+
+    <label class="field-label" for="extra-notes">Mais alguma informação? (opcional)</label>
+    <textarea id="extra-notes" rows="3" placeholder="Ocasião, sabores..."></textarea>
+
+    <p class="form-hint">
+      💡 Se tiveres uma imagem de inspiração para o teu bolo, podes enviá-la pelo WhatsApp depois de enviares a encomenda.
+    </p>
+
+    <button class="outline-button order-button" type="submit">
+      Encomendar o meu bolo/tarte <span>↗</span>
+    </button>
+
+    <div id="photo-reminder" class="photo-reminder" hidden>
+      <strong>📸 Não te esqueças da tua fotografia!</strong>
+      <p>Depois de enviares a mensagem pelo WhatsApp, envia também a imagem que gostarias de utilizar na decoração do teu bolo.</p>
+    </div>
+
+    <p class="form-hint">O WhatsApp abre com a mensagem pronta. Só tens de confirmar e enviar.</p>
+  </div>
+</form>
+</section>
+{% endblock %}
